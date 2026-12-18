@@ -1,0 +1,78 @@
+{
+  "name": "local-freefall-arm64",
+  "version": "0.4.1",
+  "description": "DSH Go 原生插件：Freefall 式手机操控循环（arm64），流式逐行命令 + 手机操控桥",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kimbroughrickierk60-beep/dsh-freefall-phone.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-go",
+    "deepseek-harness",
+    "freefall",
+    "phone-control",
+    "android",
+    "arm64"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "Freefall 手机",
+      "en": "Freefall Phone"
+    },
+    "icon": "robot",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "ff-insert",
+          "label": {
+            "zh": "Freefall",
+            "en": "Freefall"
+          },
+          "icon": "robot"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "ff-strip",
+          "icon": "robot",
+          "text": {
+            "zh": "Freefall 手机",
+            "en": "Freefall Phone"
+          },
+          "panel": "ff-panel"
+        }
+      ],
+      "panels": [
+        {
+          "id": "ff-panel",
+          "title": {
+            "zh": "Freefall 手机",
+            "en": "Freefall Phone"
+          },
+          "icon": "robot",
+          "placement": [
+            "chat.panel",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.3.0-alpha.1 <0.4.0-0"
+  }
+}
